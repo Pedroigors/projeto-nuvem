@@ -1,0 +1,15 @@
+services:
+
+  web:
+    build: .
+    ports:
+      - "5000:5000"
+    depends_on:
+      - db
+
+  db:
+    image: mariadb:10.5
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+    volumes:
+      - ./banco/init.sql:/docker-entrypoint-initdb.d/init.sql
